@@ -100,6 +100,19 @@ return {
 			i(2),
 		})
 	),
+	s(
+		"tt",
+		fmt([[- [ ] #task {} ⏰ {} {} 📅 {}]], {
+			i(1),
+			f(function()
+				return os.date("%Y-%m-%d")
+			end),
+			i(2, "09:00"),
+			f(function()
+				return os.date("%Y-%m-%d")
+			end),
+		})
+	),
 	s("callout", fmt(">[!{}] {}\n> {}", { c(1, callout_types), i(2), i(3) })),
 
 	s(
