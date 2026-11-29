@@ -20,6 +20,7 @@ return {
 		"TaskdashFloat",
 		"TaskdashDebug",
 		"TaskdashSetup",
+		"TaskdashClearPastReminders",
 	},
 	keys = {
 		{
@@ -169,6 +170,14 @@ return {
 				require("taskdash").set_time_at_cursor()
 			end,
 			desc = "Taskdash: Set time of day (⏰)",
+			ft = "taskdash",
+		},
+		{
+			"sC",
+			function()
+				require("taskdash").clear_past_reminders()
+			end,
+			desc = "Taskdash: Clear past reminders (⏰)",
 			ft = "taskdash",
 		},
 
