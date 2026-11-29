@@ -36,6 +36,12 @@ M.DONE_MARKERS = {
 	["✅"] = "done",
 }
 
+-- The time-of-day marker. Its value is a date and a wall-clock time
+-- (e.g. "2026-11-30 09:30"), so it is matched as one unit rather than the
+-- single token the markers above use.
+M.TIME_MARKER = "⏰"
+M.TIME_PATTERN = "%d%d%d%d%-%d%d%-%d%d %d%d:%d%d"
+
 -- True when `text` is a "YYYY-MM-DD" date.
 local function is_date(text)
 	return text:match("^%d%d%d%d%-%d%d%-%d%d$") ~= nil
@@ -78,6 +84,10 @@ local function first_marker_start(text)
 	local recurrence = text:find(" " .. M.RECURRENCE_MARKER)
 	if recurrence and (earliest == nil or recurrence < earliest) then
 		earliest = recurrence
+	end
+	local time_of_day = text:find(" " .. M.TIME_MARKER)
+	if time_of_day and (earliest == nil or time_of_day < earliest) then
+		earliest = time_of_day
 	end
 	for marker in pairs(M.DONE_MARKERS) do
 		local s = text:find(" " .. marker .. " %d%d%d%d%-%d%d%-%d%d")
@@ -129,6 +139,12 @@ function M.parse_task(line, children)
 	body = collect_markers(body, M.DATE_MARKER_KEYS, task.dates, true)
 	body = collect_markers(body, M.DONE_MARKERS, task.extras, true)
 	body = collect_markers(body, M.EXTRA_MARKERS, task.extras, false)
+	-- The time of day carries a date and a clock, so it is matched whole.
+	local time_start, time_end, time_value = body:find(" " .. M.TIME_MARKER .. " (" .. M.TIME_PATTERN .. ")")
+	if time_start then
+		task.extras.time = time_value
+		body = body:sub(1, time_start - 1) .. body:sub(time_end + 1)
+	end
 	-- Extracted last: its value runs to end of line, so the other markers must be gone first.
 	local recurrence_start = body:find(" " .. M.RECURRENCE_MARKER .. " ")
 	if recurrence_start then

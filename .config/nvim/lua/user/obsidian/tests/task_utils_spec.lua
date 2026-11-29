@@ -18,6 +18,20 @@ describe("task_utils.parse_task", function()
 		assert.are.same("Merge PR #2819", task.title)
 	end)
 
+	it("reads the time of day into extras", function()
+		local task = task_utils.parse_task("- [-] #task Standup ⏰ 2026-11-30 09:30 📅 2026-11-30")
+
+		assert.are.same("2026-11-30 09:30", task.extras.time)
+		assert.are.same("2026-11-30", task.dates.planned)
+		assert.are.same("Standup", task.title)
+	end)
+
+	it("leaves extras.time unset when absent", function()
+		local task = task_utils.parse_task("- [-] #task Standup 📅 2026-11-30")
+
+		assert.is_nil(task.extras.time)
+	end)
+
 	it("reads every date marker into its own field", function()
 		local task = task_utils.parse_task(
 			"- [-] #task Ship it ➕ 2026-11-18 🛫 2026-11-19 ⏳ 2026-11-20 📅 2026-11-21 ❌ 2026-11-22"

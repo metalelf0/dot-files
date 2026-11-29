@@ -22,7 +22,7 @@ Out of scope:
 
 ## Tasks
 
-- [ ] Treat `⏰` as a marker boundary in `task_utils`
+- [x] Treat `⏰` as a marker boundary in `task_utils`
 - [ ] Conceal and highlight the whole `⏰ YYYY-MM-DD HH:MM` value
 - [ ] Add a task snippet with a time of day
 
