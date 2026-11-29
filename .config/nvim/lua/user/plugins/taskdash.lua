@@ -4,6 +4,10 @@ return {
 	"metalelf0/taskdash.nvim",
 	dev = true,
 	name = "taskdash.nvim",
+	-- Load every session: setup publishes the vault and this editor's socket for
+	-- the out-of-process reminder runner, so a plugin that loads only on its first
+	-- key or command would leave both stale.
+	event = "VeryLazy",
 	opts = {
 		vault_dir = config.obsidian_workspace_path,
 		excluded_words = { "Check daily note", "Review pending tasks", "Read yesterday daily" },
