@@ -26,6 +26,18 @@ describe("task_utils.parse_task", function()
 		assert.are.same("Standup", task.title)
 	end)
 
+	it("conceals the whole time of day, clock included", function()
+		local line = "- [ ] #task Standup ⏰ 2026-11-30 09:30 📅 2026-11-30"
+		local ranges = task_utils.find_date_ranges(line)
+
+		local values = {}
+		for _, r in ipairs(ranges) do
+			table.insert(values, line:sub(r[1] + 1, r[2]))
+		end
+
+		assert.are.same({ " 2026-11-30 09:30", " 2026-11-30" }, values)
+	end)
+
 	it("leaves extras.time unset when absent", function()
 		local task = task_utils.parse_task("- [-] #task Standup 📅 2026-11-30")
 

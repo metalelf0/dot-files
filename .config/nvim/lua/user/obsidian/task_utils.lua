@@ -167,6 +167,8 @@ function M.is_open_task_line(line)
 end
 
 -- Finds byte ranges of " YYYY-MM-DD" segments following date symbols on a line.
+-- The time-of-day marker carries a clock after the date, so its whole
+-- " YYYY-MM-DD HH:MM" run is reported as one range.
 -- Returns a list of { start_col, end_col } pairs in 0-indexed / end-exclusive form.
 function M.find_date_ranges(line)
 	local ranges = {}
@@ -183,6 +185,18 @@ function M.find_date_ranges(line)
 			init = e + 1
 		end
 	end
+
+	local init = 1
+	while true do
+		local s, e = line:find(M.TIME_MARKER .. " (" .. M.TIME_PATTERN .. ")", init, false)
+		if not s then
+			break
+		end
+		-- Conceal the whole value, clock included, keeping the symbol visible.
+		table.insert(ranges, { s + #M.TIME_MARKER - 1, e })
+		init = e + 1
+	end
+
 	return ranges
 end
 
