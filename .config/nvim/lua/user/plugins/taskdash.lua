@@ -163,6 +163,14 @@ return {
 			desc = "Taskdash: Set completion (✅)",
 			ft = "taskdash",
 		},
+		{
+			"st",
+			function()
+				require("taskdash").set_time_at_cursor()
+			end,
+			desc = "Taskdash: Set time of day (⏰)",
+			ft = "taskdash",
+		},
 
 		-- Markdown-local (ft = markdown)
 		{
@@ -195,6 +203,14 @@ return {
 				require("taskdash").md_set_done_date()
 			end,
 			desc = "Taskdash: Set completion (✅)",
+			ft = "markdown",
+		},
+		{
+			"<leader>mt",
+			function()
+				require("taskdash").md_set_time()
+			end,
+			desc = "Taskdash: Set time of day (⏰)",
 			ft = "markdown",
 		},
 	},
