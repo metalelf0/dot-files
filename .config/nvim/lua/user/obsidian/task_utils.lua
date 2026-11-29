@@ -197,6 +197,12 @@ function M.find_date_ranges(line)
 		init = e + 1
 	end
 
+	-- The ⏰ pass appends after the per-symbol pass, so sort by start column
+	-- before returning: callers may treat the list as positional.
+	table.sort(ranges, function(a, b)
+		return a[1] < b[1]
+	end)
+
 	return ranges
 end
 
