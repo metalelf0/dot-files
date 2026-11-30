@@ -25,6 +25,7 @@ return {
 		"TaskdashDebug",
 		"TaskdashSetup",
 		"TaskdashClearPastReminders",
+		"TaskdashRefreshTotals",
 	},
 	keys = {
 		{
