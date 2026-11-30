@@ -1,6 +1,6 @@
 return {
-  colorscheme = "south",
-  variant = "",
+  colorscheme = "gruvbox",
+  variant = "dark-hard",
 	transparent = false,
 	dimInactive = false, -- dim inactive windows if theme supports it
 	autoformat_enabled = true,
