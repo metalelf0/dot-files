@@ -38,6 +38,17 @@ local filetype = {
 	icon = nil,
 }
 
+-- Running work session: shows "⏱ 42m · rbs06d", or nothing when idle. The
+-- component starts a one-second tick only while a session exists.
+local session = {
+	function()
+		return require("user.session_status").component()
+	end,
+	cond = function()
+		return require("user.session_status").component() ~= ""
+	end,
+}
+
 local branch = {
 	"branch",
 	icons_enabled = true,
@@ -91,7 +102,7 @@ M.config = function()
 			} },
 			lualine_c = { diagnostics, { "filename", path = 1, shorting_target = 80 } },
 			-- lualine_x = { "encoding", "fileformat", "filetype" },
-			lualine_x = { diff, "encoding", filetype },
+			lualine_x = { session, diff, "encoding", filetype },
 			lualine_y = { location },
 			lualine_z = { root_dir, { "datetime", style = "%H:%M" } },
 		},

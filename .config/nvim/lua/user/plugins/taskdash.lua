@@ -35,6 +35,16 @@ return {
 			desc = "Taskdash: Toggle dashboard (float)",
 		},
 
+		-- Global: start or stop timing a task. Only one session runs, so this
+		-- stops whatever is running and otherwise starts on the task at the cursor.
+		{
+			"<leader>mT",
+			function()
+				require("taskdash").toggle_session()
+			end,
+			desc = "Taskdash: Start/stop work session",
+		},
+
 		-- Global: open dashboard
 		{
 			"<leader>otD",
@@ -174,6 +184,15 @@ return {
 				require("taskdash").set_time_at_cursor()
 			end,
 			desc = "Taskdash: Set time of day (⏰)",
+			ft = "taskdash",
+		},
+		-- Dashboard-local: start or stop a work session on the row.
+		{
+			"gt",
+			function()
+				require("taskdash").toggle_session()
+			end,
+			desc = "Taskdash: Start/stop work session",
 			ft = "taskdash",
 		},
 		{
