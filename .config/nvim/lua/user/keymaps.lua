@@ -390,31 +390,32 @@ keymap({ "n", "x" }, "<leader>sw", function()
 end, { desc = "Search word under cursor" })
 
 -- Terminal --
-keymap("n", "<leader>tn", function()
+-- Under <leader>z: <leader>t is the task prefix, so the tool toggles moved here.
+keymap("n", "<leader>zn", function()
 	_NODE_TOGGLE()
 end, { desc = "Node" })
-keymap("n", "<leader>tu", function()
+keymap("n", "<leader>zu", function()
 	_NCDU_TOGGLE()
 end, { desc = "NCDU" })
-keymap("n", "<leader>tt", function()
+keymap("n", "<leader>zt", function()
 	_HTOP_TOGGLE()
 end, { desc = "Htop" })
-keymap("n", "<leader>tp", function()
+keymap("n", "<leader>zp", function()
 	_PYTHON_TOGGLE()
 end, { desc = "Python" })
 
 if config.terminal_plugin == "toggleterm" then
-	keymap("n", "<leader>tf", "<cmd>ToggleTerm direction=float<cr>", { desc = "Float" })
-	keymap("n", "<leader>th", "<cmd>ToggleTerm direction=horizontal<cr>", { desc = "Horizontal" })
-	keymap("n", "<leader>tv", "<cmd>ToggleTerm size=80 direction=vertical<cr>", { desc = "Vertical" })
+	keymap("n", "<leader>zf", "<cmd>ToggleTerm direction=float<cr>", { desc = "Float" })
+	keymap("n", "<leader>zh", "<cmd>ToggleTerm direction=horizontal<cr>", { desc = "Horizontal" })
+	keymap("n", "<leader>zv", "<cmd>ToggleTerm size=80 direction=vertical<cr>", { desc = "Vertical" })
 else
-	keymap("n", "<leader>th", function()
+	keymap("n", "<leader>zh", function()
 		require("snacks").terminal(nil, {
 			auto_insert = true,
 			win = { position = "bottom", height = 0.3, focusable = true, enter = true, show = true },
 		})
 	end, { desc = "Horizontal" })
-	keymap("n", "<leader>tv", function()
+	keymap("n", "<leader>zv", function()
 		require("snacks").terminal(nil, {
 			auto_insert = true,
 			win = { position = "right", width = 0.3, focusable = true, enter = true, show = true },
@@ -428,7 +429,7 @@ else
 		)
 	end
 
-	keymap("n", "<leader>tf", open_floating_terminal, { desc = "Float" })
+	keymap("n", "<leader>zf", open_floating_terminal, { desc = "Float" })
 	keymap("n", "", open_floating_terminal, { desc = "Float" })
 	keymap(
 		"t", -- Terminal mode
@@ -453,3 +454,104 @@ end, { desc = "Zen window" })
 keymap("n", "<C-w>z", function()
 	require("snacks").zen.zoom()
 end, { desc = "Zoom window" })
+local function list_todo_tasks()
+	require("snacks").picker.grep({
+		cwd = config.obsidian_workspace_path,
+		search = "\\[ \\] #task",
+		exclude = { "templates" },
+	})
+end
+
+local function list_in_progress_tasks()
+	require("snacks").picker.grep({
+		cwd = config.obsidian_workspace_path,
+		search = "\\[/\\] #task",
+		exclude = { "templates" },
+	})
+end
+
+local function list_tasks_done_on(date)
+	require("snacks").picker.grep({
+		cwd = config.obsidian_workspace_path,
+		search = "\\[x\\] #task.*✅ " .. date,
+		exclude = { "templates" },
+	})
+end
+
+
+-- Tasks ----------------------------------------------------------------------
+-- Every task keymap, whichever plugin implements it, so one prefix covers
+-- "change a task thing". Lower case changes a status, upper case changes a date
+-- or a setting. These lived under <leader>ot and <leader>m before the reorg.
+
+local task_config = require("user.config")
+local task_obsidian = require("user.obsidian.tasks")
+local task_conceal = require("user.obsidian.task_dates_conceal")
+local task_urgency = require("user.obsidian.task_urgency")
+
+keymap("n", "<leader>tn", function()
+	task_obsidian.create_task()
+end, { desc = "Task: new" })
+
+keymap("n", "<leader>td", function()
+	task_obsidian.mark_task_done()
+end, { desc = "Task: mark done" })
+keymap("n", "<leader>ti", function()
+	task_obsidian.mark_task_in_progress()
+end, { desc = "Task: mark in progress" })
+keymap("n", "<leader>tt", function()
+	task_obsidian.mark_task_todo()
+end, { desc = "Task: mark todo" })
+keymap("n", "<leader>tc", function()
+	task_obsidian.mark_task_canceled()
+end, { desc = "Task: mark cancelled" })
+
+keymap("n", "<leader>tD", function()
+	require("taskdash").md_set_due_date()
+end, { desc = "Task: set due date (📅)" })
+keymap("n", "<leader>tS", function()
+	require("taskdash").md_set_start_date()
+end, { desc = "Task: set start date (🛫)" })
+keymap("n", "<leader>tX", function()
+	require("taskdash").md_set_done_date()
+end, { desc = "Task: set completion (✅)" })
+keymap("n", "<leader>tC", function()
+	require("taskdash").md_set_cancel_date()
+end, { desc = "Task: set cancellation (❌)" })
+keymap("n", "<leader>tR", function()
+	require("taskdash").md_set_time()
+end, { desc = "Task: set reminder (⏰)" })
+
+keymap("n", "<leader>tp", function()
+	task_obsidian.edit_task_priority()
+end, { desc = "Task: edit priority" })
+keymap("n", "<leader>te", function()
+	task_obsidian.edit_task_date()
+end, { desc = "Task: edit dates" })
+keymap("n", "<leader>tf", function()
+	require("user.obsidian.promote_task_to_project").promote()
+end, { desc = "Task: promote to project" })
+
+keymap("n", "<leader>ts", function()
+	require("taskdash").toggle_session()
+end, { desc = "Task: start/stop work session" })
+keymap("n", "<leader>tO", function()
+	require("taskdash").dashboard()
+end, { desc = "Task: open dashboard" })
+
+keymap("n", "<leader>tH", function()
+	task_conceal.toggle()
+end, { desc = "Task: toggle date concealment" })
+keymap("n", "<leader>tU", function()
+	task_urgency.toggle()
+end, { desc = "Task: toggle urgency highlight" })
+
+keymap("n", "<leader>tT", function()
+	list_todo_tasks()
+end, { desc = "Task: list open" })
+keymap("n", "<leader>tI", function()
+	list_in_progress_tasks()
+end, { desc = "Task: list in progress" })
+keymap("n", "<leader>tL", function()
+	list_tasks_done_on(os.date("%Y-%m-%d", os.time()))
+end, { desc = "Task: list done today" })

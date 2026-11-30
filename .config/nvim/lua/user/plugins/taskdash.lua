@@ -35,24 +35,6 @@ return {
 			desc = "Taskdash: Toggle dashboard (float)",
 		},
 
-		-- Global: start or stop timing a task. Only one session runs, so this
-		-- stops whatever is running and otherwise starts on the task at the cursor.
-		{
-			"<leader>mT",
-			function()
-				require("taskdash").toggle_session()
-			end,
-			desc = "Taskdash: Start/stop work session",
-		},
-
-		-- Global: open dashboard
-		{
-			"<leader>otD",
-			function()
-				require("taskdash").dashboard()
-			end,
-			desc = "Taskdash: Toggle dashboard",
-		},
 
 		-- Dashboard-local (ft = taskdash)
 		{
@@ -204,46 +186,5 @@ return {
 			ft = "taskdash",
 		},
 
-		-- Markdown-local (ft = markdown)
-		{
-			"<leader>md",
-			function()
-				require("taskdash").md_set_due_date()
-			end,
-			desc = "Taskdash: Set due date (📅)",
-			ft = "markdown",
-		},
-		{
-			"<leader>ms",
-			function()
-				require("taskdash").md_set_start_date()
-			end,
-			desc = "Taskdash: Set start date (🛫)",
-			ft = "markdown",
-		},
-		{
-			"<leader>mc",
-			function()
-				require("taskdash").md_set_cancel_date()
-			end,
-			desc = "Taskdash: Set cancellation (❌)",
-			ft = "markdown",
-		},
-		{
-			"<leader>mx",
-			function()
-				require("taskdash").md_set_done_date()
-			end,
-			desc = "Taskdash: Set completion (✅)",
-			ft = "markdown",
-		},
-		{
-			"<leader>mt",
-			function()
-				require("taskdash").md_set_time()
-			end,
-			desc = "Taskdash: Set time of day (⏰)",
-			ft = "markdown",
-		},
 	},
 }
