@@ -20,7 +20,10 @@ return {
 			nerd_font_variant = "normal",
 		},
 		sources = {
-			default = { "lsp", "path", "snippets", "buffer", "omni" },
+			-- no "omni": vim-rhubarb sets omnifunc=rhubarb#Complete on gitcommit buffers;
+			-- blink calls it on every keystroke and it errors (ipairs on a string) outside
+			-- GitHub repos. <C-x><C-o> still works natively.
+			default = { "lsp", "path", "snippets", "buffer" },
 			providers = {
 				cmdline = {
 					min_keyword_length = 2,

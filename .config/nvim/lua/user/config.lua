@@ -1,5 +1,5 @@
 return {
-  colorscheme = "gruvbox",
+  colorscheme = "gruvbox-material",
   variant = "dark-hard",
 	transparent = false,
 	dimInactive = false, -- dim inactive windows if theme supports it
