@@ -1,6 +1,7 @@
 return {
 	"jake-stewart/multicursor.nvim",
 	branch = "1.0",
+	enabled = false, -- replaced by lua/user/multicursor_native.lua
 	event = "VeryLazy",
 	config = function()
 		local mc = require("multicursor-nvim")

@@ -75,10 +75,6 @@ keymap("i", "kj", "<ESC>", opts)
 --[[ vim.cmd 'nnoremap <Esc><Esc> :nohlsearch<CR>' ]]
 
 local clearStuff = function()
-	local mc = require("multicursor-nvim")
-	if mc.hasCursors() then
-		mc.clearCursors()
-	end
 	vim.cmd("noh")
 end
 

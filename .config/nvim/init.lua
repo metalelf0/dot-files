@@ -13,6 +13,7 @@ end
 require("user.options")
 require("user.edgee-setup")
 require("user.keymaps")
+require("user.multicursor_native")
 require("user.lazy")
 require("user.utils")
 require("user.colorscheme_utils")
