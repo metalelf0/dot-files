@@ -1,6 +1,6 @@
 return {
-  colorscheme = "gruvbox-material",
-  variant = "dark-hard",
+  colorscheme = "kanagawa",
+  variant = "wave",
 	transparent = false,
 	dimInactive = false, -- dim inactive windows if theme supports it
 	autoformat_enabled = true,
