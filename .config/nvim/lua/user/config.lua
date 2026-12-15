@@ -1,6 +1,6 @@
 return {
-  colorscheme = "kanagawa",
-  variant = "wave",
+  colorscheme = "south",
+  variant = "",
 	transparent = false,
 	dimInactive = false, -- dim inactive windows if theme supports it
 	autoformat_enabled = true,
