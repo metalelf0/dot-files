@@ -45,7 +45,8 @@ local options = {
 	laststatus = 3,
 }
 
-local has_rex = vim.env.REX_SESSION
+-- local has_rex = vim.env.REX_SESSION
+local has_rex = true
 if has_rex then
 	options.pumblend = 0
 	options.winblend = 0
