@@ -45,7 +45,7 @@ M.config = function()
 			theme = {
 				all = {
 					ui = {
-						bg_gutter = "none",
+						-- bg_gutter = "none",
 					},
 				},
 			},
@@ -54,38 +54,13 @@ M.config = function()
 			local theme = colors.theme
 			local palette = colors.palette
 			return {
-				TelescopeTitle = { fg = theme.ui.special, bold = true },
-				TelescopePromptNormal = { bg = theme.ui.bg_p1 },
-				TelescopePromptBorder = { fg = theme.ui.bg_p1, bg = theme.ui.bg_p1 },
-				TelescopeResultsNormal = { fg = theme.ui.fg_dim, bg = theme.ui.bg_m1 },
-				TelescopeResultsBorder = { fg = theme.ui.bg_m1, bg = theme.ui.bg_m1 },
-				TelescopePreviewNormal = { bg = theme.ui.bg_dim },
-				TelescopePreviewBorder = { bg = theme.ui.bg_dim, fg = theme.ui.bg_dim },
-				Pmenu = { fg = theme.ui.shade0, bg = theme.ui.bg_p1, blend = vim.o.pumblend }, -- add `blend = vim.o.pumblend` to enable transparency
-				PmenuSel = { fg = "NONE", bg = theme.ui.bg_p2 },
-				PmenuSbar = { bg = theme.ui.bg_m1 },
-				PmenuThumb = { bg = theme.ui.bg_p2 },
 				["@text.todo.checked.markdown"] = { bg = theme.ui.bg_p1, fg = palette.dragonGreen },
 				["@text.todo.unchecked.markdown"] = { bg = theme.ui.bg_p1, fg = palette.peachRed },
-				-- VertSplit = { fg = palette.dragonGreen },
 				WinSeparator = { fg = theme.ui.special },
 			}
 		end,
 	})
 
-	vim.api.nvim_create_autocmd("ColorScheme", {
-		pattern = "kanagawa",
-		callback = function()
-			if vim.o.background == "light" then
-				vim.fn.system("kitty +kitten themes Kanagawa_light")
-			elseif vim.o.background == "dark" then
-				vim.fn.system("kitty +kitten themes Kanagawa_dragon")
-			else
-				vim.fn.system("kitty +kitten themes Kanagawa")
-			end
-		end,
-	})
-	-- setup must be called before loading
 	vim.cmd("colorscheme " .. M.colorscheme())
 end
 
