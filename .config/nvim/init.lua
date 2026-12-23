@@ -63,7 +63,15 @@ if config.keymapper == "which-key" then
 end
 
 if not vim.g.colors_name and config.colorscheme ~= "default" then
-	vim.cmd.colorscheme(config.colorscheme)
+	-- The theme key in `user.config` is the Themer spec name, not always a colorscheme name
+	-- (`mini` applies `minischeme`, `koda` applies `koda-<variant>`). Let the spec apply itself
+	-- when it exists; fall back to a plain `:colorscheme` otherwise.
+	local spec = package.loaded["user.plugins.colorschemes." .. config.colorscheme]
+	if type(spec) == "table" and type(spec.config) == "function" then
+		spec.config()
+	else
+		vim.cmd.colorscheme(config.colorscheme)
+	end
 	if config.colorscheme == "macro" then
 		vim.cmd([[ hi @variable.member.ruby gui='bold' ]]) -- bolder @variables
 	end

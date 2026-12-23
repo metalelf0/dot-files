@@ -1,6 +1,6 @@
 return {
-  colorscheme = "south",
-  variant = "",
+  colorscheme = "mini",
+  variant = "minischeme_dark",
 	transparent = false,
 	dimInactive = false, -- dim inactive windows if theme supports it
 	autoformat_enabled = true,

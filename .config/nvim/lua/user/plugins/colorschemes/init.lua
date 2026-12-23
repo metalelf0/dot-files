@@ -41,6 +41,7 @@ return {
 	require("user.plugins.colorschemes.lackluster"),
 	require("user.plugins.colorschemes.lume"),
 	require("user.plugins.colorschemes.luna"),
+	require("user.plugins.colorschemes.mini"),
 	require("user.plugins.colorschemes.moonfly"),
 	require("user.plugins.colorschemes.national-parks-themes"),
 	require("user.plugins.colorschemes.neomodern"),

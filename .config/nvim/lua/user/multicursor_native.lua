@@ -2,25 +2,26 @@
 -- Source: https://gist.github.com/JakovFreund/2216528e89ab2dbdfc1e786ea0a3b3d1
 -- Loaded from init.lua. Replaces the multicursor.nvim plugin (disabled in lua/user/plugins/multicursor.lua).
 --
--- KEYS (defaults)
---   Normal  s    Ctrl+D on a word: place a cursor at the start of the word under the
---                cursor and jump to its next whole-word match. Press again to add more.
---   Visual  s    Ctrl+D on a selection: add a cursor for the selection and select the
---                next match of the exact selected text. Press again to add more.
---   Visual  S    Ctrl+Shift+L: a cursor on every match of the selected text.
+-- KEYS
+--   Normal  <C-n>   Ctrl+D on a word: place a cursor at the start of the word under the
+--                   cursor and jump to its next whole-word match. Press again to add more.
+--   Visual  <C-n>   Ctrl+D on a selection: add a cursor for the selection and select the
+--                   next match of the exact selected text. Press again to add more.
+--   Visual  g<C-n>  Ctrl+Shift+L: a cursor on every match of the selected text.
 --
---   Normal  q=n  Skip a match.
+--   Normal  q=n     Skip a match.
+--   Normal  <C-l>   Clear multicursors (Neovim 0.13 built-in).
 --
--- With the default keys this REPLACES built-ins. Pick other keys below if
--- you use those.
+-- `<C-n>` in normal/visual only shadows built-in `<C-n>` (redundant with `j`), leaving
+-- `s`/`S` free for flash.nvim and insert-mode `<C-n>` completion untouched.
 --
 -- Matching is exact: case-sensitive (ignores 'ignorecase'), literal (no regex), and
 -- selections spanning several lines work.
 
 local keys = {
-    next_word = 's', -- normal mode: add cursor, go to next match of word
-    next_selection = 's', -- visual mode: add cursor, go to next match of selection
-    all_selection = 'S', -- visual mode: cursor on every match of selection
+    next_word = '<C-n>', -- normal mode: add cursor, go to next match of word
+    next_selection = '<C-n>', -- visual mode: add cursor, go to next match of selection
+    all_selection = 'g<C-n>', -- visual mode: cursor on every match of selection
 }
 
 if vim.fn.has('nvim-0.13') == 0 then
@@ -37,7 +38,7 @@ local function take_primary(lnum, col)
     end
 end
 
--- Normal s: add a cursor at the current word, jump to its next whole-word match.
+-- Normal <C-n>: add a cursor at the current word, jump to its next whole-word match.
 vim.keymap.set('n', keys.next_word, function()
     local word = vim.fn.expand('<cword>')
     if word == '' then
