@@ -88,6 +88,18 @@ M.toggle_indent_lines = function()
 	end
 end
 
+-- Append cursor line to path, copy to clipboard, notify.
+local function copy_with_line(path)
+	local line = vim.api.nvim_win_get_cursor(0)[1]
+	local out = string.format("%s:%d", path, line)
+
+	-- Write to system clipboard register (+). Also try (*) for X11 selection.
+	vim.fn.setreg("+", out)
+	pcall(vim.fn.setreg, "*", out)
+
+	vim.notify("Copied: " .. out, vim.log.levels.INFO)
+end
+
 M.copy_relpath_with_line = function()
 	local buf = 0
 	local file = vim.api.nvim_buf_get_name(buf)
@@ -123,14 +135,18 @@ M.copy_relpath_with_line = function()
 		rel = vim.fn.fnamemodify(file, ":.")
 	end
 
-	local line = vim.api.nvim_win_get_cursor(0)[1]
-	local out = string.format("%s:%d", rel, line)
+	copy_with_line(rel)
+end
 
-	-- Write to system clipboard register (+). Also try (*) for X11 selection.
-	vim.fn.setreg("+", out)
-	pcall(vim.fn.setreg, "*", out)
+M.copy_abspath_with_line = function()
+	local buf = 0
+	local file = vim.api.nvim_buf_get_name(buf)
+	if file == nil or file == "" then
+		vim.notify("No file name for current buffer", vim.log.levels.WARN)
+		return
+	end
 
-	vim.notify("Copied: " .. out, vim.log.levels.INFO)
+	copy_with_line(vim.fn.fnamemodify(file, ":p"))
 end
 
 return M

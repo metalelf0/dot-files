@@ -440,6 +440,9 @@ end
 keymap("n", "<leader>uf", function()
 	utils.copy_relpath_with_line()
 end, { desc = "Copy current file relative path" })
+keymap("n", "<leader>uF", function()
+	utils.copy_abspath_with_line()
+end, { desc = "Copy current file absolute path" })
 
 -- Window mappings
 
